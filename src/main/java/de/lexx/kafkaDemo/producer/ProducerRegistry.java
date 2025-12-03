@@ -13,15 +13,31 @@ public class ProducerRegistry {
         return roleDataProducer;
     }
 
+    public CarDataProducer getCarDataProducer() {
+        return carDataProducer;
+    }
+
+    public WheelDataProducer getWheelDataProducer() {
+        return wheelDataProducer;
+    }
+
     @Autowired
     private final UserDataProducer userDataProducer;
 
     @Autowired
     private final RoleDataProducer roleDataProducer;
 
-    public ProducerRegistry(UserDataProducer userDataProducer, RoleDataProducer roleDataProducer) {
+    @Autowired
+    private final CarDataProducer carDataProducer;
+
+    @Autowired
+    private final WheelDataProducer wheelDataProducer;
+
+    public ProducerRegistry(UserDataProducer userDataProducer, RoleDataProducer roleDataProducer, CarDataProducer carDataProducer, WheelDataProducer wheelDataProducer) {
         this.userDataProducer = userDataProducer;
         this.roleDataProducer = roleDataProducer;
+        this.carDataProducer = carDataProducer;
+        this.wheelDataProducer = wheelDataProducer;
     }
 
 

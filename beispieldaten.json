@@ -1,0 +1,48 @@
+/* CAR */
+
+{
+  "identifier": "4cd3b8d3-9b51-4f3c-a38b-b652581bb56a",
+  "dType": "BRAND",
+  "type": "carData",
+  "name": "VW",
+  "ref": null
+}
+
+{
+  "identifier": "4cd3b8d3-9b51-4f3c-a38b-b652581bb56b",
+  "dType": "LINE",
+  "type": "carData",
+  "name": "Golf",
+  "ref": "4cd3b8d3-9b51-4f3c-a38b-b652581bb56a"
+}
+
+{
+  "identifier": "4cd3b8d3-9b51-4f3c-a38b-b652581bb56c",
+  "dType": "MODEL",
+  "type": "carData",
+  "name": "Golf 7",
+  "ref": "4cd3b8d3-9b51-4f3c-a38b-b652581bb56b"
+}
+
+/* WHEEL */
+
+{
+  "identifier": "5cd3b8d3-9b51-4f3c-a38b-b652581bb56a",
+  "type": "wheelData",
+  "name": "pirelli",
+  "carRef": "4cd3b8d3-9b51-4f3c-a38b-b652581bb56a"
+}
+
+{
+  "identifier": "5cd3b8d3-9b51-4f3c-a38b-b652581bb56b",
+  "type": "wheelData",
+  "name": "pirelli extreme",
+  "carRef": "4cd3b8d3-9b51-4f3c-a38b-b652581bb56b"
+}
+
+{
+  "identifier": "5cd3b8d3-9b51-4f3c-a38b-b652581bb56c",
+  "type": "wheelData",
+  "name": "pirelli extreme 110",
+  "carRef": "4cd3b8d3-9b51-4f3c-a38b-b652581bb56c"
+}

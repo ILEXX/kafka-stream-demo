@@ -63,6 +63,22 @@ public class SpringBootWithKafkaApplication {
         return new NewTopic("roleData", 6, (short) 1).configs(props);
     }
 
+    @Bean
+    public NewTopic carDataTopic() {
+        Map<String, String> props = new HashMap<>();
+        props.put("retention.ms", "1000000");
+        props.put("cleanup.policy", "compact");
+        return new NewTopic("carData", 6, (short) 1).configs(props);
+    }
+
+    @Bean
+    public NewTopic wheelDataTopic() {
+        Map<String, String> props = new HashMap<>();
+        props.put("retention.ms", "1000000");
+        props.put("cleanup.policy", "compact");
+        return new NewTopic("wheelData", 6, (short) 1).configs(props);
+    }
+
 //    @Bean
 //    public NewTopic enrichedUserDataTopic() {
 //        Map<String, String> props = new HashMap<>();
@@ -72,7 +88,7 @@ public class SpringBootWithKafkaApplication {
 //    }
 
 
-    @Bean
+    /*@Bean
     public CommandLineRunner loadTestRunner() {
         return args -> {
             Faker faker = Faker.instance(Locale.GERMAN);
@@ -124,7 +140,7 @@ public class SpringBootWithKafkaApplication {
             userDataThread.start();
             roleDataThread.start();
         };
-    }
+    }*/
 
 
     private List<RoleProfilObject> createRandomRoleProfileObjects(Faker faker, Random random) {
