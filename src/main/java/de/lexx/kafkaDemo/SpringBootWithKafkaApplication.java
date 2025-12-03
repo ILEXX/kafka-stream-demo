@@ -2,9 +2,7 @@ package de.lexx.kafkaDemo;
 
 
 import com.github.javafaker.Faker;
-import de.lexx.kafkaDemo.modell.RoleData;
-import de.lexx.kafkaDemo.modell.RoleProfilObject;
-import de.lexx.kafkaDemo.modell.UserData;
+import de.lexx.kafkaDemo.modell.*;
 import de.lexx.kafkaDemo.processor.UserDataProcessor;
 import de.lexx.kafkaDemo.producer.ProducerRegistry;
 import org.apache.kafka.clients.admin.NewTopic;
@@ -88,59 +86,19 @@ public class SpringBootWithKafkaApplication {
 //    }
 
 
-    /*@Bean
+    @Bean
     public CommandLineRunner loadTestRunner() {
         return args -> {
-            Faker faker = Faker.instance(Locale.GERMAN);
+            producerRegistry.getCarDataProducer().sendMessage("4cd3b8d3-9b51-4f3c-a38b-b652581bb56a", new CarData("4cd3b8d3-9b51-4f3c-a38b-b652581bb56a", "BRAND", "VW", null));
+            producerRegistry.getCarDataProducer().sendMessage("4cd3b8d3-9b51-4f3c-a38b-b652581bb56b", new CarData("4cd3b8d3-9b51-4f3c-a38b-b652581bb56b", "LINE", "Golf", "4cd3b8d3-9b51-4f3c-a38b-b652581bb56a"));
+            producerRegistry.getCarDataProducer().sendMessage("4cd3b8d3-9b51-4f3c-a38b-b652581bb56c", new CarData("4cd3b8d3-9b51-4f3c-a38b-b652581bb56c", "MODEL", "Golf 7", "4cd3b8d3-9b51-4f3c-a38b-b652581bb56b"));
 
-            Thread userDataThread = new Thread(() -> {
-                Random random = new Random();
-                while (!Thread.currentThread().isInterrupted()) {
-                    try {
-                        UUID userId = selectRoleDataKey(random);
-                        String name = faker.name().lastName();
-                        String firstname = faker.name().firstName();
-                        UserData userData = new UserData(userId,
-                                name,
-                                firstname,
-                                faker.internet().safeEmailAddress(firstname + "." + name),
-                                faker.phoneNumber().cellPhone(),
-                                faker.phoneNumber().cellPhone(),
-                                name + firstname.charAt(0)
-                        );
 
-                        producerRegistry.getUserDataProducer().sendMessage(userId.toString(), userData);
-
-                        TimeUnit.SECONDS.sleep(random.nextInt(2, 5));
-                    } catch (InterruptedException e) {
-                        Thread.currentThread().interrupt();
-                    }
-                }
-            }, "userData-producer");
-
-            // one thread for roleData
-            Thread roleDataThread = new Thread(() -> {
-                Random random = new Random();
-                while (!Thread.currentThread().isInterrupted()) {
-                    try {
-                        UUID userId = selectRoleDataKey(random);
-
-                        RoleData roleData = new RoleData(userId, faker.internet().safeEmailAddress(), createRandomRoleProfileObjects(faker, random));
-                        producerRegistry.getRoleDataProducer().sendMessage(userId.toString(), roleData);
-
-                        TimeUnit.SECONDS.sleep(random.nextInt(3, 6));
-                    } catch (InterruptedException e) {
-                        Thread.currentThread().interrupt();
-                    }
-                }
-            }, "roleData-producer");
-
-            userDataThread.setDaemon(true);
-            roleDataThread.setDaemon(true);
-            userDataThread.start();
-            roleDataThread.start();
-        };
-    }*/
+            producerRegistry.getWheelDataProducer().sendMessage("5cd3b8d3-9b51-4f3c-a38b-b652581bb56a", new WheelData("5cd3b8d3-9b51-4f3c-a38b-b652581bb56a", "pirelli", "4cd3b8d3-9b51-4f3c-a38b-b652581bb56a"));
+            producerRegistry.getWheelDataProducer().sendMessage("5cd3b8d3-9b51-4f3c-a38b-b652581bb56b", new WheelData("5cd3b8d3-9b51-4f3c-a38b-b652581bb56b", "pirelli extreme", "4cd3b8d3-9b51-4f3c-a38b-b652581bb56b"));
+            producerRegistry.getWheelDataProducer().sendMessage("5cd3b8d3-9b51-4f3c-a38b-b652581bb56c", new WheelData("5cd3b8d3-9b51-4f3c-a38b-b652581bb56c", "pirelli extreme 107", "4cd3b8d3-9b51-4f3c-a38b-b652581bb56c"));
+                    };
+    }
 
 
     private List<RoleProfilObject> createRandomRoleProfileObjects(Faker faker, Random random) {

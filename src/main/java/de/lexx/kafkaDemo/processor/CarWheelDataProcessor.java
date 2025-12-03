@@ -61,18 +61,21 @@ public class CarWheelDataProcessor {
                 CarWheelData::new
         );
 
+        // filtert alle Cars anhand des Typen Brands heraus
         KTable<String, CarWheelData> carWheelDataBrandKTable = carWheelDataKTable.filter(
                 (String key, CarWheelData value) ->
                         value != null
                                 && value.getCarData() != null
-                                && "BRAND".equals(value.getCarData().dType())
+                                && "BRAND".equals(value.getCarData().dType()),
+                Materialized.as("car-wheel-data-brand-store")
         );
 
         KTable<String, CarWheelData> carWheelDataLineKTable = carWheelDataKTable.filter(
                 (String key, CarWheelData value) ->
                         value != null
                                 && value.getCarData() != null
-                                && "LINE".equals(value.getCarData().dType())
+                                && "LINE".equals(value.getCarData().dType()),
+                Materialized.as("car-wheel-data-line-store")
         );
 
         KTable<String, CarWheelData> carWheelDataModelKTable = carWheelDataKTable.filter(
