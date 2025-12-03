@@ -1,9 +1,8 @@
 package de.lexx.kafkaDemo.processor;
 
-import de.lexx.kafkaDemo.modell.EnrichedUserData;
-import de.lexx.kafkaDemo.modell.RoleData;
-import de.lexx.kafkaDemo.modell.UserData;
+import de.lexx.kafkaDemo.modell.*;
 import de.lexx.kafkaDemo.modell.serde.JsonSerde;
+import org.apache.kafka.common.serialization.Serde;
 import org.apache.kafka.common.serialization.Serdes;
 import org.apache.kafka.streams.StreamsBuilder;
 import org.apache.kafka.streams.kstream.*;
@@ -20,13 +19,24 @@ public class UserDataProcessor {
     @Bean
     public KStream<String, EnrichedUserData> processUserData(StreamsBuilder builder) {
         KTable<String, UserData> userData = builder.table("userData", Consumed.with(Serdes.String(), new JsonSerde<UserData>()), Materialized.as("user-data-store"));
+        KTable<String, Standort> standort = builder.table("standortData", Consumed.with(Serdes.String(), new JsonSerde<Standort>()), Materialized.as("standort-data-store"));
         KStream<String, RoleData> roleData = builder.stream("roleData", Consumed.with(Serdes.String(), new JsonSerde<RoleData>()));
-        logger.info("UserDataProcessor initialized");
+
+        Serde<UserDataWithStandort> UserDataWithStandortSerd = Serdes.serdeFrom(new JsonSerde<UserDataWithStandort>(), new JsonSerde<UserDataWithStandort>());
+//        standort.toStream().selectKey((key, value) -> value.bezeichnung())
+
+        KTable<String, UserDataWithStandort> userDataWithStandortKTable = userData.join(
+                standort,
+                UserData::standortNr,
+                UserDataWithStandort::new,
+                Materialized.with(Serdes.String(), UserDataWithStandortSerd)
+        );
+
 
         KStream<String, EnrichedUserData> enrichedStream = roleData.join(
-                userData, 
-                (roleDataValue, userDataValue) -> new EnrichedUserData(userDataValue, roleDataValue),
-                Joined.with(Serdes.String(), new JsonSerde<RoleData>(), new JsonSerde<UserData>())
+                userDataWithStandortKTable,
+                EnrichedUserData::new,
+                Joined.with(Serdes.String(), new JsonSerde<RoleData>(), new JsonSerde<UserDataWithStandort>())
         );
 
         enrichedStream.to("enrichedUserData", Produced.with(Serdes.String(), new JsonSerde<EnrichedUserData>()));

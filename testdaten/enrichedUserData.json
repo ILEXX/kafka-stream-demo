@@ -1,0 +1,194 @@
+[
+  {
+    "partition": 0,
+    "offset": 3,
+    "timestamp": 1764767327.801,
+    "keySchemaId": null,
+    "valueSchemaId": null,
+    "headers": [
+      {}
+    ],
+    "key": "2ae3055c-dafd-474b-a978-7429cbdd56c1",
+    "value": "{\"type\":\"EnrichedUserData\",\"identifier\":\"2ae3055c-dafd-474b-a978-7429cbdd56c1\",\"name\":\"Raabe\",\"vorname\":\"Fabio\",\"email\":\"Fabio.Raabe@example.com\",\"telefon\":\"+49-163-8955219\",\"fax\":\"+49-170-2012371\",\"windowskennung\":\"RaabeF\",\"externeMail\":\"louisa.mau@example.com\",\"profileObjects\":[{\"type\":\"RoleProfilObject\",\"object\":\"301d\",\"profil\":\"r001\"},{\"type\":\"RoleProfilObject\",\"object\":\"302d\",\"profil\":\"r142\"},{\"type\":\"RoleProfilObject\",\"object\":\"301a\",\"profil\":\"r016\"},{\"type\":\"RoleProfilObject\",\"object\":\"302b\",\"profil\":\"r078\"}],\"standortBezeichnung\":\"Jahngrün\"}"
+  },
+  {
+    "partition": 2,
+    "offset": 7,
+    "timestamp": 1764767305.741,
+    "keySchemaId": null,
+    "valueSchemaId": null,
+    "headers": [
+      {}
+    ],
+    "key": "cc1fbbd1-138f-4c71-a90f-36b3c0585c27",
+    "value": "{\"type\":\"EnrichedUserData\",\"identifier\":\"cc1fbbd1-138f-4c71-a90f-36b3c0585c27\",\"name\":\"Steffen\",\"vorname\":\"Joanna\",\"email\":\"Joanna.Steffen@example.com\",\"telefon\":\"+49-1547-7411439\",\"fax\":\"+49-173-6675436\",\"windowskennung\":\"SteffenJ\",\"externeMail\":\"jayden.simon@example.com\",\"profileObjects\":[{\"type\":\"RoleProfilObject\",\"object\":\"301d\",\"profil\":\"r122\"},{\"type\":\"RoleProfilObject\",\"object\":\"302c\",\"profil\":\"r001\"}],\"standortBezeichnung\":\"Ost Karlfeld\"}"
+  },
+  {
+    "partition": 1,
+    "offset": 3,
+    "timestamp": 1764767282.683,
+    "keySchemaId": null,
+    "valueSchemaId": null,
+    "headers": [
+      {}
+    ],
+    "key": "6415f27a-a939-4b53-965c-8254b859a5ec",
+    "value": "{\"type\":\"EnrichedUserData\",\"identifier\":\"6415f27a-a939-4b53-965c-8254b859a5ec\",\"name\":\"Reichling\",\"vorname\":\"Ilyas\",\"email\":\"Ilyas.Reichling@example.com\",\"telefon\":\"+49-1521-0311593\",\"fax\":\"+49-168-7811220\",\"windowskennung\":\"ReichlingI\",\"externeMail\":\"isabel.neuschwander@example.com\",\"profileObjects\":[{\"type\":\"RoleProfilObject\",\"object\":\"302d\",\"profil\":\"r053\"},{\"type\":\"RoleProfilObject\",\"object\":\"301d\",\"profil\":\"r095\"},{\"type\":\"RoleProfilObject\",\"object\":\"302a\",\"profil\":\"r198\"},{\"type\":\"RoleProfilObject\",\"object\":\"301c\",\"profil\":\"r098\"},{\"type\":\"RoleProfilObject\",\"object\":\"302a\",\"profil\":\"r186\"}],\"standortBezeichnung\":\"Süd Ahmed\"}"
+  },
+  {
+    "partition": 2,
+    "offset": 6,
+    "timestamp": 1764767276.652,
+    "keySchemaId": null,
+    "valueSchemaId": null,
+    "headers": [
+      {}
+    ],
+    "key": "a6f92f25-63bc-4547-9079-2642f64953f9",
+    "value": "{\"type\":\"EnrichedUserData\",\"identifier\":\"a6f92f25-63bc-4547-9079-2642f64953f9\",\"name\":\"Reuss\",\"vorname\":\"Korbinian\",\"email\":\"Korbinian.Reuss@example.com\",\"telefon\":\"+49-163-4224519\",\"fax\":\"+49-162-5660583\",\"windowskennung\":\"ReussK\",\"externeMail\":\"lino.kaiser@example.com\",\"profileObjects\":[{\"type\":\"RoleProfilObject\",\"object\":\"301d\",\"profil\":\"r119\"},{\"type\":\"RoleProfilObject\",\"object\":\"301b\",\"profil\":\"r109\"},{\"type\":\"RoleProfilObject\",\"object\":\"301d\",\"profil\":\"r096\"}],\"standortBezeichnung\":\"Ost Karlfeld\"}"
+  },
+  {
+    "partition": 2,
+    "offset": 5,
+    "timestamp": 1764767268.633,
+    "keySchemaId": null,
+    "valueSchemaId": null,
+    "headers": [
+      {}
+    ],
+    "key": "6e44143a-0f30-4c6c-beb3-347b73d41549",
+    "value": "{\"type\":\"EnrichedUserData\",\"identifier\":\"6e44143a-0f30-4c6c-beb3-347b73d41549\",\"name\":\"Leibold\",\"vorname\":\"Niclas\",\"email\":\"Niclas.Leibold@example.com\",\"telefon\":\"+49-175-6242727\",\"fax\":\"+49-1540-0187315\",\"windowskennung\":\"LeiboldN\",\"externeMail\":\"lionel.albrecht@example.com\",\"profileObjects\":[{\"type\":\"RoleProfilObject\",\"object\":\"301a\",\"profil\":\"r134\"},{\"type\":\"RoleProfilObject\",\"object\":\"302b\",\"profil\":\"r028\"},{\"type\":\"RoleProfilObject\",\"object\":\"301b\",\"profil\":\"r131\"}],\"standortBezeichnung\":\"Jahngrün\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 2,
+    "timestamp": 1764767264.627,
+    "keySchemaId": null,
+    "valueSchemaId": null,
+    "headers": [
+      {}
+    ],
+    "key": "eb582433-9a47-4900-bbef-f7c10c64d303",
+    "value": "{\"type\":\"EnrichedUserData\",\"identifier\":\"eb582433-9a47-4900-bbef-f7c10c64d303\",\"name\":\"Adams\",\"vorname\":\"Martha\",\"email\":\"Martha.Adams@example.com\",\"telefon\":\"+49-167-7227139\",\"fax\":\"+49-174-8719523\",\"windowskennung\":\"AdamsM\",\"externeMail\":\"janne.schorr@example.com\",\"profileObjects\":[{\"type\":\"RoleProfilObject\",\"object\":\"301c\",\"profil\":\"r174\"},{\"type\":\"RoleProfilObject\",\"object\":\"301d\",\"profil\":\"r052\"},{\"type\":\"RoleProfilObject\",\"object\":\"302d\",\"profil\":\"r186\"}],\"standortBezeichnung\":\"Ost Karlfeld\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 1,
+    "timestamp": 1764767253.593,
+    "keySchemaId": null,
+    "valueSchemaId": null,
+    "headers": [
+      {}
+    ],
+    "key": "eb582433-9a47-4900-bbef-f7c10c64d303",
+    "value": "{\"type\":\"EnrichedUserData\",\"identifier\":\"eb582433-9a47-4900-bbef-f7c10c64d303\",\"name\":\"Adams\",\"vorname\":\"Martha\",\"email\":\"Martha.Adams@example.com\",\"telefon\":\"+49-167-7227139\",\"fax\":\"+49-174-8719523\",\"windowskennung\":\"AdamsM\",\"externeMail\":\"andreas.rach@example.com\",\"profileObjects\":[{\"type\":\"RoleProfilObject\",\"object\":\"302d\",\"profil\":\"r133\"},{\"type\":\"RoleProfilObject\",\"object\":\"302d\",\"profil\":\"r055\"}],\"standortBezeichnung\":\"Ost Karlfeld\"}"
+  },
+  {
+    "partition": 1,
+    "offset": 2,
+    "timestamp": 1764767250.579,
+    "keySchemaId": null,
+    "valueSchemaId": null,
+    "headers": [
+      {}
+    ],
+    "key": "8d01e5f6-c970-47ce-94fb-88ae037c35f0",
+    "value": "{\"type\":\"EnrichedUserData\",\"identifier\":\"8d01e5f6-c970-47ce-94fb-88ae037c35f0\",\"name\":\"Banse\",\"vorname\":\"Christina\",\"email\":\"Christina.Banse@example.com\",\"telefon\":\"+49-170-0667158\",\"fax\":\"+49-163-1136191\",\"windowskennung\":\"BanseC\",\"externeMail\":\"lenja.pletsch@example.com\",\"profileObjects\":[{\"type\":\"RoleProfilObject\",\"object\":\"302d\",\"profil\":\"r031\"},{\"type\":\"RoleProfilObject\",\"object\":\"301d\",\"profil\":\"r144\"},{\"type\":\"RoleProfilObject\",\"object\":\"301a\",\"profil\":\"r011\"}],\"standortBezeichnung\":\"Süd Ahmed\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 0,
+    "timestamp": 1764767228.494,
+    "keySchemaId": null,
+    "valueSchemaId": null,
+    "headers": [
+      {}
+    ],
+    "key": "2ae3055c-dafd-474b-a978-7429cbdd56c1",
+    "value": "{\"type\":\"EnrichedUserData\",\"identifier\":\"2ae3055c-dafd-474b-a978-7429cbdd56c1\",\"name\":\"Hasler\",\"vorname\":\"Rebecca\",\"email\":\"Rebecca.Hasler@example.com\",\"telefon\":\"+49-1561-5344143\",\"fax\":\"+49-1575-8496890\",\"windowskennung\":\"HaslerR\",\"externeMail\":\"andrew.kaufmann@example.com\",\"profileObjects\":[{\"type\":\"RoleProfilObject\",\"object\":\"302d\",\"profil\":\"r182\"},{\"type\":\"RoleProfilObject\",\"object\":\"302d\",\"profil\":\"r060\"},{\"type\":\"RoleProfilObject\",\"object\":\"301a\",\"profil\":\"r106\"},{\"type\":\"RoleProfilObject\",\"object\":\"302c\",\"profil\":\"r045\"}],\"standortBezeichnung\":\"Jahngrün\"}"
+  },
+  {
+    "partition": 2,
+    "offset": 4,
+    "timestamp": 1764767220.481,
+    "keySchemaId": null,
+    "valueSchemaId": null,
+    "headers": [
+      {}
+    ],
+    "key": "6e44143a-0f30-4c6c-beb3-347b73d41549",
+    "value": "{\"type\":\"EnrichedUserData\",\"identifier\":\"6e44143a-0f30-4c6c-beb3-347b73d41549\",\"name\":\"Leibold\",\"vorname\":\"Niclas\",\"email\":\"Niclas.Leibold@example.com\",\"telefon\":\"+49-175-6242727\",\"fax\":\"+49-1540-0187315\",\"windowskennung\":\"LeiboldN\",\"externeMail\":\"romy.maybach@example.com\",\"profileObjects\":[{\"type\":\"RoleProfilObject\",\"object\":\"302a\",\"profil\":\"r017\"},{\"type\":\"RoleProfilObject\",\"object\":\"302d\",\"profil\":\"r164\"},{\"type\":\"RoleProfilObject\",\"object\":\"301d\",\"profil\":\"r104\"}],\"standortBezeichnung\":\"Jahngrün\"}"
+  },
+  {
+    "partition": 2,
+    "offset": 3,
+    "timestamp": 1764767207.439,
+    "keySchemaId": null,
+    "valueSchemaId": null,
+    "headers": [
+      {}
+    ],
+    "key": "cc1fbbd1-138f-4c71-a90f-36b3c0585c27",
+    "value": "{\"type\":\"EnrichedUserData\",\"identifier\":\"cc1fbbd1-138f-4c71-a90f-36b3c0585c27\",\"name\":\"Benzing\",\"vorname\":\"Marit\",\"email\":\"Marit.Benzing@example.com\",\"telefon\":\"+49-176-7724816\",\"fax\":\"+49-179-0207236\",\"windowskennung\":\"BenzingM\",\"externeMail\":\"kimberley.rohrer@example.com\",\"profileObjects\":[{\"type\":\"RoleProfilObject\",\"object\":\"302d\",\"profil\":\"r135\"},{\"type\":\"RoleProfilObject\",\"object\":\"302c\",\"profil\":\"r098\"},{\"type\":\"RoleProfilObject\",\"object\":\"302a\",\"profil\":\"r180\"},{\"type\":\"RoleProfilObject\",\"object\":\"302b\",\"profil\":\"r167\"}],\"standortBezeichnung\":\"Süd Ahmed\"}"
+  },
+  {
+    "partition": 1,
+    "offset": 1,
+    "timestamp": 1764767191.4,
+    "keySchemaId": null,
+    "valueSchemaId": null,
+    "headers": [
+      {}
+    ],
+    "key": "aff4b452-5293-49f4-b7b4-86962bfc1389",
+    "value": "{\"type\":\"EnrichedUserData\",\"identifier\":\"aff4b452-5293-49f4-b7b4-86962bfc1389\",\"name\":\"Cornelsen\",\"vorname\":\"Romina\",\"email\":\"Romina.Cornelsen@example.com\",\"telefon\":\"+49-178-7224063\",\"fax\":\"+49-168-7534974\",\"windowskennung\":\"CornelsenR\",\"externeMail\":\"martin.kruger@example.com\",\"profileObjects\":[{\"type\":\"RoleProfilObject\",\"object\":\"301c\",\"profil\":\"r134\"},{\"type\":\"RoleProfilObject\",\"object\":\"301a\",\"profil\":\"r024\"},{\"type\":\"RoleProfilObject\",\"object\":\"301a\",\"profil\":\"r046\"},{\"type\":\"RoleProfilObject\",\"object\":\"302b\",\"profil\":\"r090\"},{\"type\":\"RoleProfilObject\",\"object\":\"301a\",\"profil\":\"r197\"}],\"standortBezeichnung\":\"Süd Ahmed\"}"
+  },
+  {
+    "partition": 2,
+    "offset": 2,
+    "timestamp": 1764767170.347,
+    "keySchemaId": null,
+    "valueSchemaId": null,
+    "headers": [
+      {}
+    ],
+    "key": "6e44143a-0f30-4c6c-beb3-347b73d41549",
+    "value": "{\"type\":\"EnrichedUserData\",\"identifier\":\"6e44143a-0f30-4c6c-beb3-347b73d41549\",\"name\":\"Walter\",\"vorname\":\"Marah\",\"email\":\"Marah.Walter@example.com\",\"telefon\":\"+49-167-4301039\",\"fax\":\"+49-1539-6448944\",\"windowskennung\":\"WalterM\",\"externeMail\":\"leticia.borner@example.com\",\"profileObjects\":[{\"type\":\"RoleProfilObject\",\"object\":\"302d\",\"profil\":\"r196\"}],\"standortBezeichnung\":\"Ost Karlfeld\"}"
+  },
+  {
+    "partition": 2,
+    "offset": 1,
+    "timestamp": 1764767166.338,
+    "keySchemaId": null,
+    "valueSchemaId": null,
+    "headers": [
+      {}
+    ],
+    "key": "6e44143a-0f30-4c6c-beb3-347b73d41549",
+    "value": "{\"type\":\"EnrichedUserData\",\"identifier\":\"6e44143a-0f30-4c6c-beb3-347b73d41549\",\"name\":\"Nabein\",\"vorname\":\"Amelia\",\"email\":\"Amelia.Nabein@example.com\",\"telefon\":\"+49-1536-8616472\",\"fax\":\"+49-179-3317839\",\"windowskennung\":\"NabeinA\",\"externeMail\":\"juliana.briesenick@example.com\",\"profileObjects\":[{\"type\":\"RoleProfilObject\",\"object\":\"302b\",\"profil\":\"r084\"},{\"type\":\"RoleProfilObject\",\"object\":\"301b\",\"profil\":\"r193\"},{\"type\":\"RoleProfilObject\",\"object\":\"301d\",\"profil\":\"r161\"}],\"standortBezeichnung\":\"Ost Karlfeld\"}"
+  },
+  {
+    "partition": 1,
+    "offset": 0,
+    "timestamp": 1764767162.332,
+    "keySchemaId": null,
+    "valueSchemaId": null,
+    "headers": [
+      {}
+    ],
+    "key": "aff4b452-5293-49f4-b7b4-86962bfc1389",
+    "value": "{\"type\":\"EnrichedUserData\",\"identifier\":\"aff4b452-5293-49f4-b7b4-86962bfc1389\",\"name\":\"Schley\",\"vorname\":\"Steffen\",\"email\":\"Steffen.Schley@example.com\",\"telefon\":\"+49-1516-6728708\",\"fax\":\"+49-168-8171337\",\"windowskennung\":\"SchleyS\",\"externeMail\":\"morten.kemper@example.com\",\"profileObjects\":[{\"type\":\"RoleProfilObject\",\"object\":\"301a\",\"profil\":\"r136\"}],\"standortBezeichnung\":\"Jahngrün\"}"
+  },
+  {
+    "partition": 2,
+    "offset": 0,
+    "timestamp": 1764767157.317,
+    "keySchemaId": null,
+    "valueSchemaId": null,
+    "headers": [
+      {}
+    ],
+    "key": "a6f92f25-63bc-4547-9079-2642f64953f9",
+    "value": "{\"type\":\"EnrichedUserData\",\"identifier\":\"a6f92f25-63bc-4547-9079-2642f64953f9\",\"name\":\"Rockmeier\",\"vorname\":\"Joel\",\"email\":\"Joel.Rockmeier@example.com\",\"telefon\":\"+49-1526-2302870\",\"fax\":\"+49-162-4894668\",\"windowskennung\":\"RockmeierJ\",\"externeMail\":\"rayan.kramer@example.com\",\"profileObjects\":[{\"type\":\"RoleProfilObject\",\"object\":\"302d\",\"profil\":\"r004\"}],\"standortBezeichnung\":\"Ost Karlfeld\"}"
+  }
+]

@@ -11,5 +11,9 @@ public record UserData(
         String email,
         String telefon,
         String fax,
-        String windowskennung) implements JSONSerdeCompatible {
+        String windowskennung,
+        String standortNr
+) implements JSONSerdeCompatible {
+
+
 }

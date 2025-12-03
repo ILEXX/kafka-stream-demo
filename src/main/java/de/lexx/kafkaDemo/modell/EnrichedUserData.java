@@ -14,21 +14,23 @@ public record EnrichedUserData(
         String fax,
         String windowskennung,
         String externeMail,
-        List<RoleProfilObject> profileObjects
+        List<RoleProfilObject> profileObjects,
+        String standortBezeichnung
 ) implements JSONSerdeCompatible {
-    
-    // Custom constructor that takes both UserData and RoleData
-    public EnrichedUserData(UserData userData, RoleData roleData) {
+
+
+    public EnrichedUserData(RoleData roleData, UserDataWithStandort userDataWithStandort) {
         this(
-                userData.identifier(),
-                userData.name(),
-                userData.vorname(),
-                userData.email(),
-                userData.telefon(),
-                userData.fax(),
-                userData.windowskennung(),
-                roleData.externeMail(),
-                roleData.profileObjects()
+            userDataWithStandort.identifier(),
+            userDataWithStandort.name(),
+            userDataWithStandort.vorname(),
+            userDataWithStandort.email(),
+            userDataWithStandort.telefon(),
+            userDataWithStandort.fax(),
+            userDataWithStandort.windowskennung(),
+            roleData.externeMail(),
+            roleData.profileObjects(),
+            userDataWithStandort.standortBezeichnung()
         );
     }
 }

@@ -4,11 +4,10 @@ package de.lexx.kafkaDemo;
 import com.github.javafaker.Faker;
 import de.lexx.kafkaDemo.modell.RoleData;
 import de.lexx.kafkaDemo.modell.RoleProfilObject;
+import de.lexx.kafkaDemo.modell.Standort;
 import de.lexx.kafkaDemo.modell.UserData;
-import de.lexx.kafkaDemo.processor.UserDataProcessor;
 import de.lexx.kafkaDemo.producer.ProducerRegistry;
 import org.apache.kafka.clients.admin.NewTopic;
-import org.apache.kafka.streams.StreamsConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,12 +31,14 @@ public class SpringBootWithKafkaApplication {
     private static final String OBJECT_REGEX_PATTERN = "30[12][a-d]";
     private static final String PROFILE_REGEX_PATTERN = "r[01]\\d{2}";
     private static final float NEW_USER_ID_PROBABILITY = 0.2f;
+    private static final Faker faker  = Faker.instance(Locale.GERMAN);;
 
     private final Logger logger = LoggerFactory.getLogger(SpringBootWithKafkaApplication.class);
 
 
     private final ProducerRegistry producerRegistry;
     private final List<UUID> usedUserids = new ArrayList<>();
+    private final List<Integer> usedStandortNr = List.of(1, 2, 3, 4, 5);
 
 
     public static void main(String[] args) {
@@ -62,6 +63,13 @@ public class SpringBootWithKafkaApplication {
         props.put("cleanup.policy", "compact");
         return new NewTopic("roleData", 6, (short) 1).configs(props);
     }
+    @Bean
+    public NewTopic standortDataTopic() {
+        Map<String, String> props = new HashMap<>();
+        props.put("retention.ms", "1000000");
+        props.put("cleanup.policy", "compact");
+        return new NewTopic("standortData", 6, (short) 1).configs(props);
+    }
 
 //    @Bean
 //    public NewTopic enrichedUserDataTopic() {
@@ -75,9 +83,7 @@ public class SpringBootWithKafkaApplication {
     @Bean
     public CommandLineRunner loadTestRunner() {
         return args -> {
-            Faker faker = Faker.instance(Locale.GERMAN);
-
-            Thread userDataThread = new Thread(() -> {
+                Thread userDataThread = new Thread(() -> {
                 Random random = new Random();
                 while (!Thread.currentThread().isInterrupted()) {
                     try {
@@ -90,7 +96,8 @@ public class SpringBootWithKafkaApplication {
                                 faker.internet().safeEmailAddress(firstname + "." + name),
                                 faker.phoneNumber().cellPhone(),
                                 faker.phoneNumber().cellPhone(),
-                                name + firstname.charAt(0)
+                                name + firstname.charAt(0),
+                                selectStandortNr(random)
                         );
 
                         producerRegistry.getUserDataProducer().sendMessage(userId.toString(), userData);
@@ -119,10 +126,30 @@ public class SpringBootWithKafkaApplication {
                 }
             }, "roleData-producer");
 
+            Thread standortDataThread = new Thread(() -> {
+                Random random = new Random();
+                while (!Thread.currentThread().isInterrupted()) {
+                    try {
+                        String standortNr = selectStandortNr(random);
+                        Standort standort = new Standort(standortNr, faker.address().city());
+                        TimeUnit.MILLISECONDS.sleep(500);
+                        producerRegistry.getStandortProducer().sendMessage(standortNr, standort);
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                    }
+                }
+            }, "roleData-producer");
+
             userDataThread.setDaemon(true);
             roleDataThread.setDaemon(true);
+            standortDataThread.setDaemon(true);
             userDataThread.start();
             roleDataThread.start();
+            standortDataThread.start();
+
+
+            TimeUnit.SECONDS.sleep(5);
+            standortDataThread.interrupt();
         };
     }
 
@@ -154,6 +181,12 @@ public class SpringBootWithKafkaApplication {
         UUID uuid = UUID.randomUUID();
         usedUserids.add(uuid);
         return uuid;
+    }
+
+    private synchronized String selectStandortNr(Random random) {
+            int randomIndex = random.nextInt(usedStandortNr.size());
+            Integer standort = usedStandortNr.get(randomIndex);
+            return standort.toString();
     }
 
     @Autowired
