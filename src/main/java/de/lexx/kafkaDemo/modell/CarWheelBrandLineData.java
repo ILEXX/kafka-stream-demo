@@ -11,7 +11,7 @@ public class CarWheelBrandLineData implements JSONSerdeCompatible {
     }
 
     // Neuer Konstruktor, der vom Processor verwendet wird
-    public CarWheelBrandLineData(CarWheelData brandData, CarWheelData lineData) {
+    public CarWheelBrandLineData(CarWheelData lineData, CarWheelData brandData) {
         this.brandData = brandData;
         this.lineData = lineData;
     }

@@ -6,9 +6,9 @@ import java.util.List;
 import java.util.UUID;
 
 public record WheelData (
-        UUID identifier,
+        String identifier,
         String name,
-        UUID carRef
+        String carRef
 ) implements JSONSerdeCompatible {
     
 }

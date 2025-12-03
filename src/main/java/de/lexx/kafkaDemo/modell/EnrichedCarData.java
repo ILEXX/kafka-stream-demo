@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.UUID;
 
 public record EnrichedCarData (
-        UUID identifier,
+        String identifier,
         CarWheelData car,
         CarWheelData line,
         CarWheelData brand

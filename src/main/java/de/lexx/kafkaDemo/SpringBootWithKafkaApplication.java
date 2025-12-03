@@ -89,14 +89,80 @@ public class SpringBootWithKafkaApplication {
     @Bean
     public CommandLineRunner loadTestRunner() {
         return args -> {
-            producerRegistry.getCarDataProducer().sendMessage("4cd3b8d3-9b51-4f3c-a38b-b652581bb56a", new CarData("4cd3b8d3-9b51-4f3c-a38b-b652581bb56a", "BRAND", "VW", null));
-            producerRegistry.getCarDataProducer().sendMessage("4cd3b8d3-9b51-4f3c-a38b-b652581bb56b", new CarData("4cd3b8d3-9b51-4f3c-a38b-b652581bb56b", "LINE", "Golf", "4cd3b8d3-9b51-4f3c-a38b-b652581bb56a"));
-            producerRegistry.getCarDataProducer().sendMessage("4cd3b8d3-9b51-4f3c-a38b-b652581bb56c", new CarData("4cd3b8d3-9b51-4f3c-a38b-b652581bb56c", "MODEL", "Golf 7", "4cd3b8d3-9b51-4f3c-a38b-b652581bb56b"));
+
+            /**
+             * EXAMPLE 1
+             *
+             * Ebene 1: VW mit zwei Wheels
+             * Ebene 2: Golf mit einem Wheel und Touran mit 3 Wheels
+             * Ebene 3: Golf 7 mit einem Wheel und Golf 8 mit einem Wheel und Touran Sport mit zwei Wheels
+             *
+             * EXAMPLE 2
+             *
+             * Ebene 1: Audi mit einem Wheel
+             * Ebene 2: nicht vorhanden
+             * Ebene 3: Audi A3 mit einem Wheel
+             *
+             * EXAMPLE 3
+             *
+             * Ebene 1: nicht vorhanden
+             * Ebene 2: Focus mit einem Wheel
+             * Ebene 3: Focus MK4 mit einem Wheel
+             *
+             * EXAMPLE 4
+             * Ebene 1: Opel
+             * Ebene 2: Corsa mit einem Wheel
+             * Ebene 3: nicht vorhanden
+             *
+             * EXAMPLE 5
+             * Ebene 1: BMW ohne Wheels
+             * Ebene 2: 3er mit einem Wheel
+             * Ebene 3: 320er mit einem Wheel
+             *
+             * EXAMPLE 6
+             * Ebene 1: Porsche mit einem Wheel
+             * Ebene 2: 911 ohne Wheel
+             * Ebene 3: 911 Carrera mit einem Wheel
+             *
+             * EXAMPLE 7
+             * Ebene 1: Mercedes mit einem Wheel
+             * Ebene 2: C-Klasse mit einem Wheel
+             * Ebene 3: C200 ohne Wheel
+             */
+
+            //EXAMPLE 1
+            producerRegistry.getCarDataProducer().sendMessage("1cd3b8d3-9b51-4f3c-a38b-b652581bb51a", new CarData("1cd3b8d3-9b51-4f3c-a38b-b652581bb51a", "BRAND", "VW", null));
+            producerRegistry.getCarDataProducer().sendMessage("1cd3b8d3-9b51-4f3c-a38b-b652581bb52a", new CarData("1cd3b8d3-9b51-4f3c-a38b-b652581bb52a", "LINE", "Golf", "1cd3b8d3-9b51-4f3c-a38b-b652581bb51a"));
+            producerRegistry.getCarDataProducer().sendMessage("1cd3b8d3-9b51-4f3c-a38b-b652581bb52b", new CarData("1cd3b8d3-9b51-4f3c-a38b-b652581bb52b", "LINE", "Touran", "1cd3b8d3-9b51-4f3c-a38b-b652581bb51a"));
+            producerRegistry.getCarDataProducer().sendMessage("1cd3b8d3-9b51-4f3c-a38b-b652581bb53a", new CarData("1cd3b8d3-9b51-4f3c-a38b-b652581bb53a", "MODEL", "Golf 7", "1cd3b8d3-9b51-4f3c-a38b-b652581bb52a"));
+            producerRegistry.getCarDataProducer().sendMessage("1cd3b8d3-9b51-4f3c-a38b-b652581bb53b", new CarData("1cd3b8d3-9b51-4f3c-a38b-b652581bb53b", "MODEL", "Golf 8", "1cd3b8d3-9b51-4f3c-a38b-b652581bb52a"));
+            producerRegistry.getCarDataProducer().sendMessage("1cd3b8d3-9b51-4f3c-a38b-b652581bb53c", new CarData("1cd3b8d3-9b51-4f3c-a38b-b652581bb53c", "MODEL", "Touran Sport", "1cd3b8d3-9b51-4f3c-a38b-b652581bb52b"));
 
 
-            producerRegistry.getWheelDataProducer().sendMessage("5cd3b8d3-9b51-4f3c-a38b-b652581bb56a", new WheelData("5cd3b8d3-9b51-4f3c-a38b-b652581bb56a", "pirelli", "4cd3b8d3-9b51-4f3c-a38b-b652581bb56a"));
-            producerRegistry.getWheelDataProducer().sendMessage("5cd3b8d3-9b51-4f3c-a38b-b652581bb56b", new WheelData("5cd3b8d3-9b51-4f3c-a38b-b652581bb56b", "pirelli extreme", "4cd3b8d3-9b51-4f3c-a38b-b652581bb56b"));
-            producerRegistry.getWheelDataProducer().sendMessage("5cd3b8d3-9b51-4f3c-a38b-b652581bb56c", new WheelData("5cd3b8d3-9b51-4f3c-a38b-b652581bb56c", "pirelli extreme 107", "4cd3b8d3-9b51-4f3c-a38b-b652581bb56c"));
+            producerRegistry.getWheelDataProducer().sendMessage("2ad3b8d3-9b51-4f3c-a38b-b652581bb51a", new WheelData("2ad3b8d3-9b51-4f3c-a38b-b652581bb51a", "pirelli BRAND VW", "1cd3b8d3-9b51-4f3c-a38b-b652581bb51a"));
+            producerRegistry.getWheelDataProducer().sendMessage("2bd3b8d3-9b51-4f3c-a38b-b652581bb51a", new WheelData("2bd3b8d3-9b51-4f3c-a38b-b652581bb51a", "pirelli BRAND VW 2", "1cd3b8d3-9b51-4f3c-a38b-b652581bb51a"));
+            producerRegistry.getWheelDataProducer().sendMessage("2ad3b8d3-9b51-4f3c-a38b-b652581bb52a", new WheelData("2ad3b8d3-9b51-4f3c-a38b-b652581bb52a", "pirelli LINE Golf", "1cd3b8d3-9b51-4f3c-a38b-b652581bb52a"));
+            producerRegistry.getWheelDataProducer().sendMessage("2ad3b8d3-9b51-4f3c-a38b-b652581bb52b", new WheelData("2ad3b8d3-9b51-4f3c-a38b-b652581bb52b", "pirelli LINE Touran", "1cd3b8d3-9b51-4f3c-a38b-b652581bb52b"));
+            producerRegistry.getWheelDataProducer().sendMessage("2bd3b8d3-9b51-4f3c-a38b-b652581bb52b", new WheelData("2bd3b8d3-9b51-4f3c-a38b-b652581bb52b", "pirelli LINE Touran 2", "1cd3b8d3-9b51-4f3c-a38b-b652581bb52b"));
+            producerRegistry.getWheelDataProducer().sendMessage("2cd3b8d3-9b51-4f3c-a38b-b652581bb52b", new WheelData("2cd3b8d3-9b51-4f3c-a38b-b652581bb52b", "pirelli LINE Touran 3", "1cd3b8d3-9b51-4f3c-a38b-b652581bb52b"));
+            producerRegistry.getWheelDataProducer().sendMessage("2ad3b8d3-9b51-4f3c-a38b-b652581bb53a", new WheelData("2ad3b8d3-9b51-4f3c-a38b-b652581bb53a", "pirelli MODEL Golf 7", "1cd3b8d3-9b51-4f3c-a38b-b652581bb53a"));
+            producerRegistry.getWheelDataProducer().sendMessage("2ad3b8d3-9b51-4f3c-a38b-b652581bb53b", new WheelData("2ad3b8d3-9b51-4f3c-a38b-b652581bb53b", "pirelli MODEL Golf 8", "1cd3b8d3-9b51-4f3c-a38b-b652581bb53b"));
+            producerRegistry.getWheelDataProducer().sendMessage("2ad3b8d3-9b51-4f3c-a38b-b652581bb53c", new WheelData("2ad3b8d3-9b51-4f3c-a38b-b652581bb53c", "pirelli MODEL Touran", "1cd3b8d3-9b51-4f3c-a38b-b652581bb53c"));
+            producerRegistry.getWheelDataProducer().sendMessage("2bd3b8d3-9b51-4f3c-a38b-b652581bb53c", new WheelData("2bd3b8d3-9b51-4f3c-a38b-b652581bb53c", "pirelli MODEL Touran 2", "1cd3b8d3-9b51-4f3c-a38b-b652581bb53c"));
+
+            //EXAMPLE 2
+            producerRegistry.getCarDataProducer().sendMessage("1dd3b8d3-9b51-4f3c-a38b-b652581bb51a", new CarData("1dd3b8d3-9b51-4f3c-a38b-b652581bb51a", "BRAND", "Audi", null));
+            // gibts net
+            //producerRegistry.getCarDataProducer().sendMessage("1dd3b8d3-9b51-4f3c-a38b-b652581bb52a", new CarData("1dd3b8d3-9b51-4f3c-a38b-b652581bb52a", "LINE", "A-Reihe", "1dd3b8d3-9b51-4f3c-a38b-b652581bb51a"));
+            // gibts net ENDE
+            producerRegistry.getCarDataProducer().sendMessage("1dd3b8d3-9b51-4f3c-a38b-b652581bb53a", new CarData("1dd3b8d3-9b51-4f3c-a38b-b652581bb53a", "MODEL", "A3", "1dd3b8d3-9b51-4f3c-a38b-b652581bb52a"));
+
+            producerRegistry.getWheelDataProducer().sendMessage("2ae3b8d3-9b51-4f3c-a38b-b652581bb51a", new WheelData("2ae3b8d3-9b51-4f3c-a38b-b652581bb51a", "pirelli BRAND Audi", "1dd3b8d3-9b51-4f3c-a38b-b652581bb51a"));
+            producerRegistry.getWheelDataProducer().sendMessage("2ae3b8d3-9b51-4f3c-a38b-b652581bb52a", new WheelData("2ae3b8d3-9b51-4f3c-a38b-b652581bb52a", "pirelli LINE A-Reihe", "1dd3b8d3-9b51-4f3c-a38b-b652581bb52a"));
+            producerRegistry.getWheelDataProducer().sendMessage("2ae3b8d3-9b51-4f3c-a38b-b652581bb53a", new WheelData("2ae3b8d3-9b51-4f3c-a38b-b652581bb53a", "pirelli MODEL A3", "1dd3b8d3-9b51-4f3c-a38b-b652581bb53a"));
+
+
+            producerRegistry.getCarDataProducer().sendMessage("1dd3b8d3-9b51-4f3c-a38b-b652581bb52a", new CarData("1dd3b8d3-9b51-4f3c-a38b-b652581bb52a", "LINE", "A-Reihe", "1dd3b8d3-9b51-4f3c-a38b-b652581bb51a"));
                     };
     }
 
