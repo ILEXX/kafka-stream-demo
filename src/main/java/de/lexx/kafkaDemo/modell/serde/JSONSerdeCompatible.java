@@ -18,6 +18,8 @@ import de.lexx.kafkaDemo.modell.*;
         @JsonSubTypes.Type(value = RoleProfilObject.class),
         @JsonSubTypes.Type(value = WheelDataList.class),
         @JsonSubTypes.Type(value = CarWheelData.class),
+        @JsonSubTypes.Type(value = CarWheelBrandLineData.class),
+
 })
 public interface JSONSerdeCompatible {
 }

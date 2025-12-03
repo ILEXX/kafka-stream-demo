@@ -82,7 +82,7 @@ public class CarWheelDataProcessor {
                                 && "MODEL".equals(value.getCarData().dType())
         );
 
-        KTable<String, CarWheelData> lineByRefKTable = carWheelDataLineKTable
+        /*KTable<String, CarWheelData> lineByRefKTable = carWheelDataLineKTable
                 .toStream()
                 .filter((k, v) -> v != null && v.getCarData() != null && v.getCarData().ref() != null)
                 .selectKey((k, v) -> v.getCarData().ref().toString())
@@ -92,11 +92,12 @@ public class CarWheelDataProcessor {
                         Materialized.<String, CarWheelData, KeyValueStore<Bytes, byte[]>>as("car-wheel-line-by-ref-store")
                                 .withKeySerde(Serdes.String())
                                 .withValueSerde(new JsonSerde<CarWheelData>())
-                );
+                );*/
 
-        KTable<String, CarWheelBrandLineData> carWheelBrandLineDataKTable = lineByRefKTable.join(
-                carWheelDataBrandKTable,
-                CarWheelBrandLineData::new
+        KTable<String, CarWheelBrandLineData> carWheelBrandLineDataKTable = carWheelDataLineKTable.join(
+                carWheelDataBrandKTable, v -> v.getCarData().ref().toString(),
+                CarWheelBrandLineData::new,
+                Materialized.with(Serdes.String(), new JsonSerde<CarWheelBrandLineData>())
         );
 
         /*KTable<String, CarWheelBrandLineData> carWheelLineBrandDataKTable = carWheelBrandLineDataKTable
